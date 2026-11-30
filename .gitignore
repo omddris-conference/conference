@@ -1,0 +1,4 @@
+uploads/attestations/*
+uploads/photos/*
+!uploads/attestations/.gitkeep
+!uploads/photos/.gitkeep
