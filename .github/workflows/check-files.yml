@@ -20,7 +20,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           case "$AUTHOR" in
-            OUAIL_USERNAME) exit 0 ;;
+            omddris) exit 0 ;;
             KHALIL_USERNAME) allowed='^(index|programme|speakers|venue|faq|gallery|header|footer)\.php$|^css/|^images/|^js/script\.js$' ;;
             ABDESSAMED_USERNAME) allowed='^(register|contact)\.php$|^js/script\.js$|^admin/messages\.php$' ;;
             YACINE_USERNAME) allowed='^admin/(conference|team|programme|speakers|export|header|footer)\.php$' ;;
