@@ -22,7 +22,7 @@ jobs:
           case "$AUTHOR" in
             omddris) exit 0 ;;
             KHALIL_USERNAME) allowed='^(index|programme|speakers|venue|faq|gallery|header|footer)\.php$|^css/|^images/|^js/script\.js$' ;;
-            ABDESSAMED_USERNAME) allowed='^(register|contact)\.php$|^js/script\.js$|^admin/messages\.php$' ;;
+            abdouawm2006-max) allowed='^(register|contact)\.php$|^js/script\.js$|^admin/messages\.php$' ;;
             YACINE_USERNAME) allowed='^admin/(conference|team|programme|speakers|export|header|footer)\.php$' ;;
             *) echo "Unknown author: $AUTHOR"; exit 1 ;;
           esac
