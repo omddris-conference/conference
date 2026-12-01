@@ -146,16 +146,7 @@ Follow this routine for every task. One task = one pull request. Wait until your
 
 ---
 
-## 4. Team leader (Ouail): installation with WAMP
-
-1. Start WAMP (green icon).
-2. Open http://localhost/phpmyadmin, click **Import**, choose `database.sql`, click **Go**.
-3. Website: http://localhost/conference - Organizer space: http://localhost/conference/admin (ouail@conference.dz, password `Admin@2026`).
-4. The project folder `C:\wamp64\www\conference` is linked to the team repository: commit and push to `main` directly, and merge the members' pull requests on GitHub after reading them (**Files changed** tab, `check-files` green).
-
----
-
-## 5. Database
+## 4. Database
 
 | Table | Content |
 |---|---|
@@ -168,7 +159,7 @@ Follow this routine for every task. One task = one pull request. Wait until your
 
 Remaining seats = capacity - (Confirmed + Pending registrations).
 
-## 6. Security (spec 3.9)
+## 5. Security (spec 3.9)
 
 - Every field is checked again in PHP.
 - `clean()` removes HTML tags; `htmlspecialchars()` is used when displaying data.
