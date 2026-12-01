@@ -24,23 +24,21 @@ If the database connection fails, check `db.php` (user `root`, empty password).
 |---|---|---|
 | `database.sql` | Database (6 tables + demo data) | Ouail |
 | `db.php` | Database connection + `clean()` function | Ouail |
-| `register.php` | Registration form and its PHP processing | Ouail + Abdessamed |
+| `register.php` | Registration form and its PHP processing | Ouail |
+| `contact.php` | Contact form and saving messages | Ouail |
 | `admin/login.php`, `logout.php`, `check.php` | Organizer login | Ouail |
 | `admin/index.php` | Dashboard (statistics) | Ouail |
-| `admin/registrations.php` | List, search, status, delete | Ouail |
-| `admin/edit_registration.php` | Edit a registration | Ouail |
+| `admin/registrations.php`, `edit_registration.php` | List, search, status, edit, delete | Ouail |
+| `admin/conference.php`, `team.php`, `programme.php`, `speakers.php` | Edit the conference content | Ouail |
+| `admin/messages.php`, `export.php` | Contact messages and CSV export (bonus) | Ouail |
 | `index.php` | Home, countdown, presentation, team | Khalil |
-| `programme.php`, `speakers.php`, `venue.php`, `faq.php`, `gallery.php` | Public pages | Khalil |
-| `header.php`, `footer.php`, `css/style.css` | Layout and design | Khalil |
-| `contact.php` | Contact form | Abdessamed |
-| `js/script.js` | jQuery: countdown, FAQ, form validation | Abdessamed + Khalil |
-| `admin/messages.php` | Contact messages (bonus) | Abdessamed |
-| `admin/conference.php` | Edit conference information | Yacine |
-| `admin/team.php` | Edit the organizing team | Yacine |
-| `admin/programme.php` | Add / edit / delete sessions | Yacine |
-| `admin/speakers.php` | Add / edit / delete speakers | Yacine |
-| `admin/export.php` | CSV export (bonus) | Yacine |
-| `admin/header.php`, `admin/footer.php` | Organizer layout | Yacine |
+| `programme.php`, `speakers.php`, `venue.php` | Programme, speakers, venue map | Khalil |
+| `js/script.js` | jQuery: countdown, FAQ, form checks, delete confirmation | Abdessamed |
+| `faq.php` | FAQ page | Abdessamed |
+| `header.php`, `footer.php` | Menu and footer of the public pages | Abdessamed |
+| `css/style.css` | Design of every page (computer and phone) | Yacine |
+| `images/`, `gallery.php` | Photos and gallery page | Yacine |
+| `admin/header.php`, `admin/footer.php` | Menu of the organizer space | Yacine |
 
 ## Database
 
