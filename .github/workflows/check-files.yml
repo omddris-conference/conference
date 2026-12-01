@@ -21,9 +21,9 @@ jobs:
         run: |
           case "$AUTHOR" in
             omddris) exit 0 ;;
-            0x5alil) allowed='^(index|programme|speakers|venue)\.php$' ;;
-            abdouawm2006-max) allowed='^js/script\.js$|^(faq|header|footer)\.php$' ;;
-            wail-yacine) allowed='^css/|^images/|^gallery\.php$|^admin/(header|footer)\.php$' ;;
+            0x5alil) allowed='^(index|programme|speakers)\.php$|^js/home\.js$' ;;
+            abdouawm2006-max) allowed='^(venue|faq|gallery|contact)\.php$|^js/(faq|contact)\.js$|^images/gallery/' ;;
+            wail-yacine) allowed='^(header|footer)\.php$|^admin/(header|footer)\.php$|^css/|^images/avatar\.png$|^js/register\.js$' ;;
             *) echo "Unknown author: $AUTHOR"; exit 1 ;;
           esac
           bad=0

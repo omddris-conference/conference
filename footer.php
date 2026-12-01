@@ -11,6 +11,9 @@
 </footer>
 
 <script src="js/jquery.min.js"></script>
-<script src="js/script.js"></script>
+<script src="js/home.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/register.js"></script>
 </body>
 </html>
