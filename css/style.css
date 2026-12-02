@@ -1,17 +1,54 @@
+/* ==========================================================
+   Conference website - main stylesheet (owner: Yacine)
+   ========================================================== */
+
+:root {
+    --navy: #102a43;
+    --navy-light: #1e3a5f;
+    --teal: #14b8a6;
+    --teal-dark: #0d9488;
+    --teal-text: #0b7a75;
+    --bg: #f4f6f9;
+    --text: #333;
+    --border: #ddd;
+    --radius: 8px;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    color: #333;
-    background-color: #f4f6f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
     line-height: 1.6;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 a {
-    color: #0b7a75;
+    color: var(--teal-text);
+}
+
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.faq-question:focus-visible,
+.menu-button:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
 }
 
 .container {
@@ -21,8 +58,26 @@ a {
     padding: 20px 0;
 }
 
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+h1, h2 {
+    color: var(--navy);
+}
+
+/* ---------- Header and menu ---------- */
+
 header {
-    background-color: #102a43;
+    background-color: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+header .container {
+    padding: 12px 0;
 }
 
 .header-content {
@@ -39,30 +94,70 @@ header {
     text-decoration: none;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 15px;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    border-bottom-color: var(--teal);
 }
+
+nav a.active {
+    border-bottom-color: var(--teal);
+    font-weight: bold;
+}
+
+/* The Register button inside the menu keeps the button look */
+nav a.btn {
+    padding: 8px 16px;
+    border-bottom: none;
+}
+
+/* Mobile menu button (hidden on computer) */
+.menu-toggle {
+    display: none;
+}
+
+.menu-button {
+    display: none;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ---------- Buttons ---------- */
 
 .btn {
     display: inline-block;
-    background-color: #14b8a6;
+    background-color: var(--teal);
     color: white;
     padding: 8px 16px;
     border: none;
     border-radius: 5px;
     text-decoration: none;
     font-size: 15px;
+    font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .btn:hover {
-    background-color: #0d9488;
+    background-color: var(--teal-dark);
 }
 
 .btn-big {
@@ -74,8 +169,14 @@ nav a:hover {
     background-color: #dc2626;
 }
 
+.btn-red:hover {
+    background-color: #b91c1c;
+}
+
+/* ---------- Hero and countdown ---------- */
+
 .hero {
-    background-color: #1e3a5f;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy));
     color: white;
     text-align: center;
     padding: 50px 0;
@@ -84,6 +185,7 @@ nav a:hover {
 .hero h1 {
     font-size: 38px;
     margin-bottom: 5px;
+    color: white;
 }
 
 .theme {
@@ -93,6 +195,7 @@ nav a:hover {
 #countdown {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 15px;
     margin: 25px 0;
 }
@@ -100,7 +203,7 @@ nav a:hover {
 #countdown div {
     background-color: rgba(255, 255, 255, 0.15);
     padding: 15px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     width: 100px;
 }
 
@@ -110,13 +213,7 @@ nav a:hover {
     font-weight: bold;
 }
 
-h1, h2 {
-    color: #102a43;
-}
-
-.hero h1 {
-    color: white;
-}
+/* ---------- Cards and grids ---------- */
 
 .grid {
     display: grid;
@@ -127,7 +224,7 @@ h1, h2 {
 .card {
     background-color: white;
     padding: 20px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
@@ -143,6 +240,8 @@ h1, h2 {
     object-fit: cover;
 }
 
+/* ---------- Tables ---------- */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -152,21 +251,29 @@ table {
 
 th, td {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     text-align: left;
 }
 
 th {
-    background-color: #102a43;
+    background-color: var(--navy);
     color: white;
 }
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* ---------- Venue map ---------- */
 
 .map {
     width: 100%;
     height: 400px;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius);
 }
+
+/* ---------- FAQ ---------- */
 
 .faq-question {
     background-color: white;
@@ -175,7 +282,11 @@ th {
     font-weight: bold;
     cursor: pointer;
     border-radius: 5px;
-    border-left: 5px solid #14b8a6;
+    border-left: 5px solid var(--teal);
+}
+
+.faq-question:hover {
+    background-color: #f0fdfa;
 }
 
 .faq-answer {
@@ -183,6 +294,8 @@ th {
     background-color: #e6f7f5;
     padding: 15px;
 }
+
+/* ---------- Gallery ---------- */
 
 .gallery {
     display: grid;
@@ -193,7 +306,7 @@ th {
 .gallery figure {
     margin: 0;
     background-color: white;
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
 }
 
@@ -207,11 +320,14 @@ th {
     padding: 10px;
 }
 
+/* ---------- Forms ---------- */
+
 .form {
     background-color: white;
     padding: 25px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     max-width: 650px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .form label {
@@ -237,6 +353,13 @@ th {
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 15px;
+    font-family: inherit;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--teal);
 }
 
 .form .btn {
@@ -248,7 +371,7 @@ th {
 }
 
 .sessions {
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     padding: 10px;
     border-radius: 5px;
 }
@@ -256,6 +379,8 @@ th {
 .seats {
     font-size: 18px;
 }
+
+/* Messages (also used by js/register.js for live checks) */
 
 .success {
     background-color: #d1fae5;
@@ -273,8 +398,18 @@ th {
     margin: 10px 0;
 }
 
+/* Invalid field marker (add the class "invalid" with jQuery) */
+.form input.invalid,
+.form select.invalid,
+.form textarea.invalid {
+    border-color: #dc2626;
+    background-color: #fff7f7;
+}
+
+/* ---------- Footer ---------- */
+
 footer {
-    background-color: #102a43;
+    background-color: var(--navy);
     color: white;
     text-align: center;
     margin-top: 40px;
@@ -284,14 +419,27 @@ footer a {
     color: #99f6e4;
 }
 
+/* ---------- Organizer space ---------- */
+
 .admin-nav {
-    background-color: #0b7a75;
+    background-color: var(--teal-text);
+}
+
+.admin-nav .container {
+    padding: 10px 0;
 }
 
 .admin-nav a {
     color: white;
     margin-right: 15px;
     text-decoration: none;
+    display: inline-block;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.admin-nav a:hover {
+    border-bottom-color: white;
 }
 
 .search input,
@@ -300,10 +448,12 @@ footer a {
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 15px;
+    font-family: inherit;
 }
 
 .search input {
     width: 300px;
+    max-width: 100%;
 }
 
 .stats {
@@ -315,12 +465,13 @@ footer a {
 
 .stats .card {
     text-align: center;
+    margin-bottom: 0;
 }
 
 .stats .number {
     font-size: 32px;
     font-weight: bold;
-    color: #0b7a75;
+    color: var(--teal-text);
 }
 
 .small-photo {
@@ -345,21 +496,101 @@ footer a {
     font-weight: bold;
 }
 
+/* ==========================================================
+   Responsive: tablets and phones
+   ========================================================== */
+
+@media (max-width: 860px) {
+    .menu-button {
+        display: block;
+    }
+
+    /* Menu is hidden until the button is tapped */
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    header nav a {
+        padding: 12px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header nav a.btn {
+        margin-top: 12px;
+        text-align: center;
+        border-bottom: none;
+    }
+}
+
 @media (max-width: 700px) {
-    nav a {
-        display: inline-block;
-        margin: 5px 8px 5px 0;
+    .hero {
+        padding: 35px 0;
     }
 
     .hero h1 {
         font-size: 26px;
     }
 
+    .theme {
+        font-size: 17px;
+    }
+
+    #countdown {
+        gap: 10px;
+    }
+
     #countdown div {
         width: 70px;
+        padding: 10px 5px;
     }
 
     #countdown span {
         font-size: 24px;
+    }
+
+    .form {
+        padding: 18px;
+    }
+
+    .map {
+        height: 280px;
+    }
+
+    .admin-nav a {
+        margin-right: 12px;
+    }
+
+    /* Wide tables scroll sideways inside themselves */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .search input,
+    .search select {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
+
+/* People who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn {
+        transition: none;
     }
 }
