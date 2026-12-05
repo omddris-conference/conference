@@ -160,11 +160,10 @@ Follow this routine for every task. One task = one pull request. Wait until your
 
 ### Organizer accounts
 
-`database.sql` creates one account per team member. Log in at http://localhost/conference/admin.
+Log in at http://localhost/conference/admin with your account:
 
 | Organizer | Role | Email | Password |
 |---|---|---|---|
-| Ouail Mohamed Djihad DRIS | General Chair | `ouail@conference.dz` | `Admin@2026` |
 | Khalil RAHAL | Communication Chair | `khalil@conference.dz` | `Admin@2026` |
 | Abdessamed HARKAT | Registration Chair | `abdessamed@conference.dz` | `Admin@2026` |
 | Yacine KANNAS | Program Chair | `yacine@conference.dz` | `Admin@2026` |
