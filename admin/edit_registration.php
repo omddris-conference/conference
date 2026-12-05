@@ -5,7 +5,12 @@ include '../functions.php';
 include 'admin_functions.php';
 include 'check.php';
 
-$id = $_GET['id'] ?? 0;
+if (!isset($_GET['id'])) {
+    header('Location: registrations.php');
+    exit;
+}
+
+$id = $_GET['id'];
 $errors = [];
 
 $stmt = $pdo->prepare('SELECT * FROM inscriptions WHERE id = ?');
@@ -52,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt->execute([$id]);
         $oldStatut = $stmt->fetchColumn();
 
-        if ($oldStatut === false) {
+        if (!$oldStatut) {
             unlockSeats($pdo);
             setFlash('danger', 'Registration not found.');
             header('Location: registrations.php');
@@ -144,7 +149,7 @@ include 'header.php';
                                 <option value="<?php echo $s; ?>"
                                     <?php if ($r['statut'] == $s) echo 'selected'; ?>
                                     <?php if (statusChangeError($r['statut'], $s, $remaining) != '') echo 'disabled'; ?>>
-                                    <?php echo $s == 'Waiting' ? 'Waiting list' : $s; ?>
+                                    <?php echo statusLabel($s); ?>
                                 </option>
                             <?php } ?>
                         </select>

@@ -49,8 +49,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 $team = $pdo->query('SELECT * FROM organisateurs')->fetchAll(PDO::FETCH_ASSOC);
 
 $edit = null;
-$editId = $_GET['edit'] ?? ($_POST['id'] ?? null);
-if ($editId !== null) {
+$editId = '';
+if (isset($_GET['edit'])) {
+    $editId = $_GET['edit'];
+} elseif (isset($_POST['id'])) {
+    $editId = $_POST['id'];
+}
+
+if ($editId != '') {
     $stmt = $pdo->prepare('SELECT * FROM organisateurs WHERE id = ?');
     $stmt->execute([$editId]);
     $edit = $stmt->fetch(PDO::FETCH_ASSOC);

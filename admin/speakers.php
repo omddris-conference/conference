@@ -78,7 +78,13 @@ include 'header.php';
     <?php } ?>
 
     <div class="card mb-4">
-        <div class="card-header bg-white fw-bold"><?php echo $edit['id'] == '' ? 'Add a speaker' : 'Edit the speaker'; ?></div>
+        <div class="card-header bg-white fw-bold">
+            <?php if ($edit['id'] == '') { ?>
+                Add a speaker
+            <?php } else { ?>
+                Edit the speaker
+            <?php } ?>
+        </div>
         <div class="card-body">
             <form method="POST" action="speakers.php" enctype="multipart/form-data">
                 <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">

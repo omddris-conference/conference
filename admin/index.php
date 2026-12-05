@@ -27,7 +27,11 @@ include 'header.php';
         <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-warning"><?php echo $pending; ?></div>Pending</div></div></div>
         <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-danger"><?php echo $refused; ?></div>Refused</div></div></div>
         <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-secondary"><?php echo $waiting; ?></div>Waiting list</div></div></div>
-        <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-info"><?php echo hasSeatLimit($conf) ? max(0, $remaining) : '&infin;'; ?></div><?php echo hasSeatLimit($conf) ? 'Remaining seats' : 'Unlimited seats'; ?></div></div></div>
+        <?php if (hasSeatLimit($conf)) { ?>
+            <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-info"><?php echo max(0, $remaining); ?></div>Remaining seats</div></div></div>
+        <?php } else { ?>
+            <div class="col"><div class="card card-hover text-center h-100"><div class="card-body"><div class="stat-number text-info">&infin;</div>Unlimited seats</div></div></div>
+        <?php } ?>
     </div>
 
     <div class="card">

@@ -13,9 +13,9 @@ if ($_SERVER['QUERY_STRING'] != '') {
     $back = $back . '?' . $_SERVER['QUERY_STRING'];
 }
 
-if (isset($_POST['change_status'])) {
-    $id = $_POST['id'] ?? 0;
-    $newStatut = $_POST['statut'] ?? '';
+if (isset($_POST['change_status']) && isset($_POST['id']) && isset($_POST['statut'])) {
+    $id = $_POST['id'];
+    $newStatut = $_POST['statut'];
 
     if (!in_array($newStatut, $statuses)) {
         setFlash('danger', 'Please choose a valid status.');
@@ -29,12 +29,17 @@ if (isset($_POST['change_status'])) {
     $stmt->execute([$id]);
     $oldStatut = $stmt->fetchColumn();
 
-    if ($oldStatut === false) {
+    $error = '';
+    if ($oldStatut) {
+        $error = statusChangeError($oldStatut, $newStatut, remainingSeats($pdo));
+    }
+
+    if (!$oldStatut) {
         setFlash('danger', 'Registration not found.');
     } elseif ($oldStatut == $newStatut) {
         setFlash('info', 'The status was not changed.');
-    } elseif (statusChangeError($oldStatut, $newStatut, remainingSeats($pdo)) != '') {
-        setFlash('danger', statusChangeError($oldStatut, $newStatut, remainingSeats($pdo)));
+    } elseif ($error != '') {
+        setFlash('danger', $error);
     } else {
         $stmt = $pdo->prepare('UPDATE inscriptions SET statut = ? WHERE id = ?');
         $stmt->execute([$newStatut, $id]);
@@ -190,7 +195,7 @@ include 'header.php';
                                             <option value="<?php echo $s; ?>"
                                                 <?php if ($r['statut'] == $s) echo 'selected'; ?>
                                                 <?php if (statusChangeError($r['statut'], $s, $remaining) != '') echo 'disabled'; ?>>
-                                                <?php echo $s == 'Waiting' ? 'Waiting list' : $s; ?>
+                                                <?php echo statusLabel($s); ?>
                                             </option>
                                         <?php } ?>
                                     </select>

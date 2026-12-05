@@ -8,23 +8,24 @@ include 'check.php';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $capacite = null;
-    if (trim($_POST['capacite'] ?? '') != '') {
-        $capacite = (int) $_POST['capacite'];
-    }
-
     lockSeats($pdo);
     $taken = takenSeats($pdo);
 
-    if ($capacite !== null && $capacite < 1) {
-        $error = 'The capacity must be at least 1, or empty for unlimited seats.';
-    } elseif ($capacite !== null && $capacite < $taken) {
-        $error = 'The capacity cannot be lower than the ' . $taken . ' seats already taken by Pending and Confirmed registrations. Refuse some registrations first.';
+    $capacite = null;
+    if (trim($_POST['capacite']) != '') {
+        $capacite = (int) $_POST['capacite'];
+        if ($capacite < 1) {
+            $error = 'The capacity must be at least 1, or empty for unlimited seats.';
+        } elseif ($capacite < $taken) {
+            $error = 'The capacity cannot be lower than the ' . $taken . ' seats already taken by Pending and Confirmed registrations. Refuse some registrations first.';
+        }
     }
 
     if ($error != '') {
         unlockSeats($pdo);
-        $conf = array_merge($conf, $_POST);
+        foreach ($_POST as $key => $value) {
+            $conf[$key] = $value;
+        }
         $conf['capacite'] = $capacite;
     } else {
         $stmt = $pdo->prepare('UPDATE conference_info SET titre = ?, theme = ?, description = ?, contexte = ?, objectifs = ?, public_cible = ?, thematiques = ?, date_debut = ?, date_fin = ?, lieu = ?, adresse = ?, latitude = ?, longitude = ?, capacite = ?, email = ?, telephone = ?, facebook = ?, linkedin = ?, instagram = ? WHERE id = 1');
@@ -118,7 +119,7 @@ include 'header.php';
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Capacity</label>
-                    <input type="number" name="capacite" min="<?php echo max(1, $taken); ?>" class="form-control" value="<?php echo $conf['capacite'] ?? ''; ?>" placeholder="Unlimited">
+                    <input type="number" name="capacite" min="<?php echo max(1, $taken); ?>" class="form-control" value="<?php echo $conf['capacite']; ?>" placeholder="Unlimited">
                     <div class="form-text">Leave empty for unlimited seats. Minimum <?php echo max(1, $taken); ?>: <?php echo $taken; ?> seat(s) already taken.</div>
                 </div>
             </div>

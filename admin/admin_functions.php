@@ -45,6 +45,13 @@ function showFlash() {
     }
 }
 
+function statusLabel($statut) {
+    if ($statut == 'Waiting') {
+        return 'Waiting list';
+    }
+    return $statut;
+}
+
 function statusBadge($statut) {
     if ($statut == 'Confirmed') {
         return '<span class="badge text-bg-success">Confirmed</span>';

@@ -29,6 +29,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (count($errors) == 0) {
+        $id = 0;
+        if ($_POST['id'] != '') {
+            $id = $_POST['id'];
+        }
+
+        $stmt = $pdo->prepare('SELECT * FROM programme WHERE jour = ? AND id != ? AND heure_debut < ? AND heure_fin > ? AND salle = ? ORDER BY heure_debut');
+        $stmt->execute([$jour, $id, $heure_fin, $heure_debut, $salle]);
+        $roomClashes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($roomClashes as $s) {
+            $time = substr($s['heure_debut'], 0, 5) . ' - ' . substr($s['heure_fin'], 0, 5);
+            $day = date('d/m/Y', strtotime($s['jour']));
+            $errors[] = 'The room "' . $s['salle'] . '" is already used by "' . $s['titre'] . '" (' . $time . ') on ' . $day . '.';
+        }
+
+        if ($intervenant != '') {
+            $stmt = $pdo->prepare('SELECT * FROM programme WHERE jour = ? AND id != ? AND heure_debut < ? AND heure_fin > ? AND intervenant = ? ORDER BY heure_debut');
+            $stmt->execute([$jour, $id, $heure_fin, $heure_debut, $intervenant]);
+            $speakerClashes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach ($speakerClashes as $s) {
+                $time = substr($s['heure_debut'], 0, 5) . ' - ' . substr($s['heure_fin'], 0, 5);
+                $day = date('d/m/Y', strtotime($s['jour']));
+                $errors[] = 'The speaker "' . $s['intervenant'] . '" already presents "' . $s['titre'] . '" (' . $time . ', ' . $s['salle'] . ') on ' . $day . '.';
+            }
+        }
+    }
+
+    if (count($errors) == 0) {
         if ($_POST['id'] == '') {
             $stmt = $pdo->prepare('INSERT INTO programme (titre, intervenant, salle, jour, heure_debut, heure_fin) VALUES (?, ?, ?, ?, ?, ?)');
             $stmt->execute([$titre, $intervenant, $salle, $jour, $heure_debut, $heure_fin]);
@@ -42,7 +71,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 
 $edit = ['id' => '', 'titre' => '', 'intervenant' => '', 'salle' => '', 'jour' => '', 'heure_debut' => '', 'heure_fin' => ''];
-if (isset($_GET['edit'])) {
+if (count($errors) > 0) {
+    $edit = ['id' => $_POST['id'], 'titre' => $titre, 'intervenant' => $intervenant, 'salle' => $salle, 'jour' => $jour, 'heure_debut' => $heure_debut, 'heure_fin' => $heure_fin];
+} elseif (isset($_GET['edit'])) {
     $stmt = $pdo->prepare('SELECT * FROM programme WHERE id = ?');
     $stmt->execute([$_GET['edit']]);
     $edit = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -63,16 +94,22 @@ include 'header.php';
     <?php if (count($errors) > 0) { ?>
         <div class="alert alert-danger">
             <?php foreach ($errors as $error) { ?>
-                <div><?php echo $error; ?></div>
+                <div><?php echo htmlspecialchars($error); ?></div>
             <?php } ?>
         </div>
     <?php } ?>
 
     <div class="card mb-4">
-        <div class="card-header bg-white fw-bold"><?php echo $edit['id'] == '' ? 'Add a session' : 'Edit the session'; ?></div>
+        <div class="card-header bg-white fw-bold">
+            <?php if ($edit['id'] == '') { ?>
+                Add a session
+            <?php } else { ?>
+                Edit the session
+            <?php } ?>
+        </div>
         <div class="card-body">
             <form method="POST" action="programme.php">
-                <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
+                <input type="hidden" name="id" value="<?php echo htmlspecialchars($edit['id']); ?>">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">Title *</label>
@@ -88,15 +125,15 @@ include 'header.php';
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Day *</label>
-                        <input type="date" name="jour" class="form-control" value="<?php echo $edit['jour']; ?>" required>
+                        <input type="date" name="jour" class="form-control" value="<?php echo htmlspecialchars($edit['jour']); ?>" required>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Start time *</label>
-                        <input type="time" name="heure_debut" class="form-control" value="<?php echo substr($edit['heure_debut'], 0, 5); ?>" required>
+                        <input type="time" name="heure_debut" class="form-control" value="<?php echo htmlspecialchars(substr($edit['heure_debut'], 0, 5)); ?>" required>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">End time *</label>
-                        <input type="time" name="heure_fin" class="form-control" value="<?php echo substr($edit['heure_fin'], 0, 5); ?>" required>
+                        <input type="time" name="heure_fin" class="form-control" value="<?php echo htmlspecialchars(substr($edit['heure_fin'], 0, 5)); ?>" required>
                     </div>
                 </div>
                 <div class="mt-3">

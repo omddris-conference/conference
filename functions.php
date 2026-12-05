@@ -11,14 +11,17 @@ function takenSeats($pdo) {
 
 function remainingSeats($pdo) {
     $capacity = $pdo->query('SELECT capacite FROM conference_info WHERE id = 1')->fetchColumn();
-    if ($capacity === null) {
+    if ($capacity == '') {
         return PHP_INT_MAX;
     }
     return $capacity - takenSeats($pdo);
 }
 
 function hasSeatLimit($conf) {
-    return $conf['capacite'] !== null && $conf['capacite'] !== '';
+    if ($conf['capacite'] == '') {
+        return false;
+    }
+    return true;
 }
 
 function lockSeats($pdo) {
