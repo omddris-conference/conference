@@ -1,6 +1,8 @@
 $(document).ready(function () {
 
-    $('#attestation-box').hide();
+    if ($('#categorie').val() != 'Student') {
+        $('#attestation-box').hide();
+    }
 
     $('#categorie').change(function () {
         if ($(this).val() == 'Student') {
@@ -43,7 +45,7 @@ $(document).ready(function () {
 
         if (errors.length > 0) {
             event.preventDefault();
-            $('#js-errors').html('<div class="error">' + errors.join('<br>') + '</div>');
+            $('#js-errors').html('<div class="alert alert-danger">' + errors.join('<br>') + '</div>');
         }
     });
 

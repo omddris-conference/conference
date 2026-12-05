@@ -1,12 +1,14 @@
 <?php
+session_start();
 include '../db.php';
+include '../functions.php';
 include 'check.php';
 
 $errors = [];
 
-if (isset($_GET['delete'])) {
+if (isset($_POST['delete'])) {
     $stmt = $pdo->prepare('DELETE FROM programme WHERE id = ?');
-    $stmt->execute([$_GET['delete']]);
+    $stmt->execute([$_POST['delete']]);
     header('Location: programme.php');
     exit;
 }
@@ -44,6 +46,10 @@ if (isset($_GET['edit'])) {
     $stmt = $pdo->prepare('SELECT * FROM programme WHERE id = ?');
     $stmt->execute([$_GET['edit']]);
     $edit = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$edit) {
+        header('Location: programme.php');
+        exit;
+    }
 }
 
 $sessions = $pdo->query('SELECT * FROM programme ORDER BY jour, heure_debut')->fetchAll(PDO::FETCH_ASSOC);
@@ -51,65 +57,92 @@ $sessions = $pdo->query('SELECT * FROM programme ORDER BY jour, heure_debut')->f
 include 'header.php';
 ?>
 
-<section class="container">
-    <h1>Programme</h1>
+<div class="container py-4">
+    <h1 class="fw-bold mb-4">Programme</h1>
 
-    <?php foreach ($errors as $error) { ?>
-        <div class="error"><?php echo $error; ?></div>
+    <?php if (count($errors) > 0) { ?>
+        <div class="alert alert-danger">
+            <?php foreach ($errors as $error) { ?>
+                <div><?php echo $error; ?></div>
+            <?php } ?>
+        </div>
     <?php } ?>
 
-    <form method="POST" action="programme.php" class="form">
-        <h2><?php echo $edit['id'] == '' ? 'Add a session' : 'Edit the session'; ?></h2>
-        <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
+    <div class="card mb-4">
+        <div class="card-header bg-white fw-bold"><?php echo $edit['id'] == '' ? 'Add a session' : 'Edit the session'; ?></div>
+        <div class="card-body">
+            <form method="POST" action="programme.php">
+                <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Title *</label>
+                        <input type="text" name="titre" class="form-control" value="<?php echo htmlspecialchars($edit['titre']); ?>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Speaker</label>
+                        <input type="text" name="intervenant" class="form-control" value="<?php echo htmlspecialchars($edit['intervenant'] ?? ''); ?>">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Room *</label>
+                        <input type="text" name="salle" class="form-control" value="<?php echo htmlspecialchars($edit['salle']); ?>" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Day *</label>
+                        <input type="date" name="jour" class="form-control" value="<?php echo $edit['jour']; ?>" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Start time *</label>
+                        <input type="time" name="heure_debut" class="form-control" value="<?php echo substr($edit['heure_debut'], 0, 5); ?>" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">End time *</label>
+                        <input type="time" name="heure_fin" class="form-control" value="<?php echo substr($edit['heure_fin'], 0, 5); ?>" required>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <?php if ($edit['id'] != '') { ?>
+                        <a href="programme.php" class="btn btn-outline-secondary">Cancel</a>
+                    <?php } ?>
+                </div>
+            </form>
+        </div>
+    </div>
 
-        <label>Title *</label>
-        <input type="text" name="titre" value="<?php echo htmlspecialchars($edit['titre']); ?>" required>
-
-        <label>Speaker</label>
-        <input type="text" name="intervenant" value="<?php echo htmlspecialchars($edit['intervenant']); ?>">
-
-        <label>Room *</label>
-        <input type="text" name="salle" value="<?php echo htmlspecialchars($edit['salle']); ?>" required>
-
-        <label>Day *</label>
-        <input type="date" name="jour" value="<?php echo $edit['jour']; ?>" required>
-
-        <label>Start time *</label>
-        <input type="time" name="heure_debut" value="<?php echo substr($edit['heure_debut'], 0, 5); ?>" required>
-
-        <label>End time *</label>
-        <input type="time" name="heure_fin" value="<?php echo substr($edit['heure_fin'], 0, 5); ?>" required>
-
-        <button type="submit" class="btn">Save</button>
-        <?php if ($edit['id'] != '') { ?>
-            <a href="programme.php">Cancel</a>
-        <?php } ?>
-    </form>
-
-    <h2>All sessions</h2>
-    <table>
-        <tr>
-            <th>Day</th>
-            <th>Time</th>
-            <th>Title</th>
-            <th>Speaker</th>
-            <th>Room</th>
-            <th>Actions</th>
-        </tr>
-        <?php foreach ($sessions as $s) { ?>
-            <tr>
-                <td><?php echo date('d/m/Y', strtotime($s['jour'])); ?></td>
-                <td><?php echo substr($s['heure_debut'], 0, 5) . ' - ' . substr($s['heure_fin'], 0, 5); ?></td>
-                <td><?php echo htmlspecialchars($s['titre']); ?></td>
-                <td><?php echo htmlspecialchars($s['intervenant']); ?></td>
-                <td><?php echo htmlspecialchars($s['salle']); ?></td>
-                <td>
-                    <a href="programme.php?edit=<?php echo $s['id']; ?>" class="btn">Edit</a>
-                    <a href="programme.php?delete=<?php echo $s['id']; ?>" class="btn btn-red delete">Delete</a>
-                </td>
-            </tr>
-        <?php } ?>
-    </table>
-</section>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Title</th>
+                        <th>Speaker</th>
+                        <th>Room</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($sessions as $s) { ?>
+                        <tr>
+                            <td><?php echo date('d/m/Y', strtotime($s['jour'])); ?></td>
+                            <td class="text-nowrap"><?php echo substr($s['heure_debut'], 0, 5) . ' - ' . substr($s['heure_fin'], 0, 5); ?></td>
+                            <td><?php echo htmlspecialchars($s['titre']); ?></td>
+                            <td><?php echo htmlspecialchars($s['intervenant'] ?? ''); ?></td>
+                            <td><?php echo htmlspecialchars($s['salle']); ?></td>
+                            <td class="text-nowrap">
+                                <a href="programme.php?edit=<?php echo $s['id']; ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <form method="POST" action="programme.php" class="d-inline">
+                                    <input type="hidden" name="delete" value="<?php echo $s['id']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 <?php include 'footer.php'; ?>

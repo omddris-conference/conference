@@ -1,6 +1,4 @@
 <?php
-session_start();
-
 $host = 'localhost';
 $dbname = 'conference_db';
 $user = 'root';
@@ -12,10 +10,4 @@ try {
 } catch (PDOException $e) {
     die('Database connection error: ' . $e->getMessage());
 }
-
-$conf = $pdo->query('SELECT * FROM conference_info WHERE id = 1')->fetch(PDO::FETCH_ASSOC);
-
-function clean($value)
-{
-    return trim(strip_tags($value));
-}
+?>

@@ -1,7 +1,8 @@
 $(document).ready(function () {
 
     $('.faq-question').click(function () {
-        $(this).next('.faq-answer').slideToggle();
+        $(this).toggleClass('collapsed');
+        $(this).closest('.accordion-item').find('.faq-answer').slideToggle();
     });
 
 });

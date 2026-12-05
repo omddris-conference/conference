@@ -8,7 +8,7 @@ $(document).ready(function () {
             var diff = startDate - now;
 
             if (diff <= 0) {
-                $('#countdown').html('<p>The conference has started!</p>');
+                $('#countdown').html('<p class="fs-3 fw-bold">The conference has started!</p>');
                 return;
             }
 

@@ -34,7 +34,7 @@ CREATE TABLE conference_info (
     adresse VARCHAR(255),
     latitude VARCHAR(20),
     longitude VARCHAR(20),
-    capacite INT NOT NULL,
+    capacite INT NULL,
     email VARCHAR(150),
     telephone VARCHAR(30),
     facebook VARCHAR(255),

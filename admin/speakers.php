@@ -1,12 +1,14 @@
 <?php
+session_start();
 include '../db.php';
+include '../functions.php';
 include 'check.php';
 
 $errors = [];
 
-if (isset($_GET['delete'])) {
+if (isset($_POST['delete'])) {
     $stmt = $pdo->prepare('DELETE FROM intervenants WHERE id = ?');
-    $stmt->execute([$_GET['delete']]);
+    $stmt->execute([$_POST['delete']]);
     header('Location: speakers.php');
     exit;
 }
@@ -53,6 +55,10 @@ if (isset($_GET['edit'])) {
     $stmt = $pdo->prepare('SELECT * FROM intervenants WHERE id = ?');
     $stmt->execute([$_GET['edit']]);
     $edit = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$edit) {
+        header('Location: speakers.php');
+        exit;
+    }
 }
 
 $speakers = $pdo->query('SELECT * FROM intervenants ORDER BY nom')->fetchAll(PDO::FETCH_ASSOC);
@@ -60,60 +66,87 @@ $speakers = $pdo->query('SELECT * FROM intervenants ORDER BY nom')->fetchAll(PDO
 include 'header.php';
 ?>
 
-<section class="container">
-    <h1>Speakers</h1>
+<div class="container py-4">
+    <h1 class="fw-bold mb-4">Speakers</h1>
 
-    <?php foreach ($errors as $error) { ?>
-        <div class="error"><?php echo $error; ?></div>
+    <?php if (count($errors) > 0) { ?>
+        <div class="alert alert-danger">
+            <?php foreach ($errors as $error) { ?>
+                <div><?php echo $error; ?></div>
+            <?php } ?>
+        </div>
     <?php } ?>
 
-    <form method="POST" action="speakers.php" enctype="multipart/form-data" class="form">
-        <h2><?php echo $edit['id'] == '' ? 'Add a speaker' : 'Edit the speaker'; ?></h2>
-        <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
-        <input type="hidden" name="old_photo" value="<?php echo htmlspecialchars($edit['photo']); ?>">
-
-        <label>Full name *</label>
-        <input type="text" name="nom" value="<?php echo htmlspecialchars($edit['nom']); ?>" required>
-
-        <label>Talk topic *</label>
-        <input type="text" name="sujet" value="<?php echo htmlspecialchars($edit['sujet']); ?>" required>
-
-        <label>Short biography</label>
-        <textarea name="biographie" rows="4"><?php echo htmlspecialchars($edit['biographie']); ?></textarea>
-
-        <label>Photo (JPG or PNG)</label>
-        <input type="file" name="photo" accept=".jpg,.jpeg,.png">
-
-        <button type="submit" class="btn">Save</button>
-        <?php if ($edit['id'] != '') { ?>
-            <a href="speakers.php">Cancel</a>
-        <?php } ?>
-    </form>
-
-    <h2>All speakers</h2>
-    <table>
-        <tr>
-            <th>Photo</th>
-            <th>Name</th>
-            <th>Topic</th>
-            <th>Actions</th>
-        </tr>
-        <?php foreach ($speakers as $sp) { ?>
-            <tr>
-                <td>
-                    <?php if ($sp['photo'] != '') { ?>
-                        <img src="../<?php echo htmlspecialchars($sp['photo']); ?>" class="small-photo" alt="">
+    <div class="card mb-4">
+        <div class="card-header bg-white fw-bold"><?php echo $edit['id'] == '' ? 'Add a speaker' : 'Edit the speaker'; ?></div>
+        <div class="card-body">
+            <form method="POST" action="speakers.php" enctype="multipart/form-data">
+                <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
+                <input type="hidden" name="old_photo" value="<?php echo htmlspecialchars($edit['photo'] ?? ''); ?>">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full name *</label>
+                        <input type="text" name="nom" class="form-control" value="<?php echo htmlspecialchars($edit['nom']); ?>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Talk topic *</label>
+                        <input type="text" name="sujet" class="form-control" value="<?php echo htmlspecialchars($edit['sujet'] ?? ''); ?>" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Short biography</label>
+                        <textarea name="biographie" rows="3" class="form-control"><?php echo htmlspecialchars($edit['biographie'] ?? ''); ?></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Photo (JPG or PNG)</label>
+                        <input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png">
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <?php if ($edit['id'] != '') { ?>
+                        <a href="speakers.php" class="btn btn-outline-secondary">Cancel</a>
                     <?php } ?>
-                </td>
-                <td><?php echo htmlspecialchars($sp['nom']); ?></td>
-                <td><?php echo htmlspecialchars($sp['sujet']); ?></td>
-                <td>
-                    <a href="speakers.php?edit=<?php echo $sp['id']; ?>" class="btn">Edit</a>
-                    <a href="speakers.php?delete=<?php echo $sp['id']; ?>" class="btn btn-red delete">Delete</a>
-                </td>
-            </tr>
-        <?php } ?>
-    </table>
-</section>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Topic</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($speakers as $sp) { ?>
+                        <tr>
+                            <td>
+                                <?php if ($sp['photo'] != '') { ?>
+                                    <img src="../<?php echo htmlspecialchars($sp['photo'] ?? ''); ?>" class="small-photo" alt="">
+                                <?php } else { ?>
+                                    <img src="../images/avatar.png" class="small-photo" alt="">
+                                <?php } ?>
+                            </td>
+                            <td class="fw-semibold"><?php echo htmlspecialchars($sp['nom']); ?></td>
+                            <td><?php echo htmlspecialchars($sp['sujet'] ?? ''); ?></td>
+                            <td class="text-nowrap">
+                                <a href="speakers.php?edit=<?php echo $sp['id']; ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <form method="POST" action="speakers.php" class="d-inline">
+                                    <input type="hidden" name="delete" value="<?php echo $sp['id']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 <?php include 'footer.php'; ?>

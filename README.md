@@ -15,7 +15,9 @@ Each member changes only their own files. On GitHub, an automatic check (`check-
 | File | Page | Owner |
 |---|---|---|
 | `database.sql` | Database (6 tables + demo data) | Ouail |
-| `db.php` | Database connection + `clean()` function | Ouail |
+| `db.php` | Database connection only | Ouail |
+| `functions.php` | Conference info (`$conf`) and shared functions: `clean()`, `takenSeats()`, `remainingSeats()`, `hasSeatLimit()`, `lockSeats()`, `unlockSeats()` | Ouail |
+| `admin/admin_functions.php` | Organizer-only functions: `takesSeat()`, `statusChangeError()`, `promoteWaitingList()`, `setFlash()`, `showFlash()`, `statusBadge()` | Ouail |
 | `register.php` | Registration form and its PHP processing | Ouail |
 | `admin/login.php`, `logout.php`, `check.php` | Organizer login | Ouail |
 | `admin/index.php` | Dashboard (statistics) | Ouail |
@@ -36,6 +38,8 @@ Each member changes only their own files. On GitHub, an automatic check (`check-
 | `js/register.js` | Registration form checks in jQuery | Yacine |
 
 Need a change in a file that is not yours (for example a style in `css/style.css`)? Ask its owner in the group chat.
+
+The design uses **Bootstrap 5** (classes such as `container`, `row`, `col-md-6`, `card`, `btn`, `form-control`, `table`, `alert`, `badge`). `css/bootstrap.min.css`, `js/bootstrap.bundle.min.js` and `js/jquery.min.js` are library files: nobody edits them. Our own styles go in `css/style.css`.
 
 ---
 
@@ -98,10 +102,7 @@ The project is now in `C:\xampp\htdocs\conference`.
 1. In the XAMPP Control Panel, Apache and MySQL must be green.
 2. Open http://localhost/phpmyadmin, click **Import**, choose `C:\xampp\htdocs\conference\database.sql`, click **Import** at the bottom.
 3. Open http://localhost/conference: the home page with the countdown must appear.
-4. Open http://localhost/conference/admin and log in with your account (password `Admin@2026`):
-   - khalil@conference.dz
-   - abdessamed@conference.dz
-   - yacine@conference.dz
+4. Open http://localhost/conference/admin and log in with your account (see "Organizer accounts" in section 4).
 
 `db.php` already uses the XAMPP default settings (user `root`, no password), so you have nothing to change.
 
@@ -154,10 +155,29 @@ Follow this routine for every task. One task = one pull request. Wait until your
 | `conference_info` | One row with the conference information |
 | `programme` | Sessions (title, speaker, room, day, time) |
 | `intervenants` | Speakers (name, photo, biography, topic) |
-| `inscriptions` | Registrations (status: Pending, Confirmed, Refused) |
+| `inscriptions` | Registrations (status: Pending, Confirmed, Refused, Waiting) |
 | `messages_contact` | Messages from the contact form |
 
+### Organizer accounts
+
+`database.sql` creates one account per team member. Log in at http://localhost/conference/admin.
+
+| Organizer | Role | Email | Password |
+|---|---|---|---|
+| Ouail Mohamed Djihad DRIS | General Chair | `ouail@conference.dz` | `Admin@2026` |
+| Khalil RAHAL | Communication Chair | `khalil@conference.dz` | `Admin@2026` |
+| Abdessamed HARKAT | Registration Chair | `abdessamed@conference.dz` | `Admin@2026` |
+| Yacine KANNAS | Program Chair | `yacine@conference.dz` | `Admin@2026` |
+
+Passwords are stored hashed with `password_hash()` and checked with `password_verify()` in `admin/login.php`.
+
+### Remaining seats and waiting list
+
 Remaining seats = capacity - (Confirmed + Pending registrations).
+
+The capacity can be left empty in the organizer space (Conference information): seats are then unlimited, nobody goes to the waiting list, and the remaining seats are not shown on the public pages.
+
+Waiting list (bonus 3.11): when there are no seats left, a new registration is saved with the status `Waiting` (shown as "Waiting list"). When a seat becomes free (a registration is refused, deleted or the capacity is increased or emptied), `promoteWaitingList()` in `admin/admin_functions.php` moves the oldest waiting registrations to `Pending`.
 
 ## 5. Security (spec 3.9)
 

@@ -1,44 +1,66 @@
 <?php
 include 'db.php';
+include 'functions.php';
 include 'header.php';
 ?>
 
-<section class="container">
-    <h1>Photo Gallery</h1>
+<section class="page-title">
+    <div class="container">
+        <h1 class="fw-bold">Photo Gallery</h1>
+        <p class="mb-0">Moments from previous editions.</p>
+    </div>
+</section>
 
-    <div class="gallery">
-        <figure>
-            <img src="images/gallery/photo1.jpg" alt="">
-            <figcaption>Opening keynote</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo2.jpg" alt="">
-            <figcaption>Network security workshop</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo3.jpg" alt="">
-            <figcaption>Panel discussion</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo4.jpg" alt="">
-            <figcaption>Poster session</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo5.jpg" alt="">
-            <figcaption>Security challenge</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo6.jpg" alt="">
-            <figcaption>Coffee break</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo7.jpg" alt="">
-            <figcaption>Awards ceremony</figcaption>
-        </figure>
-        <figure>
-            <img src="images/gallery/photo8.jpg" alt="">
-            <figcaption>The organizing team</figcaption>
-        </figure>
+<section class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo1.jpg" class="card-img-top gallery-photo" alt="Opening keynote">
+                <figcaption class="card-body text-center">Opening keynote</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo2.jpg" class="card-img-top gallery-photo" alt="Network security workshop">
+                <figcaption class="card-body text-center">Network security workshop</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo3.jpg" class="card-img-top gallery-photo" alt="Panel discussion">
+                <figcaption class="card-body text-center">Panel discussion</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo4.jpg" class="card-img-top gallery-photo" alt="Poster session">
+                <figcaption class="card-body text-center">Poster session</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo5.jpg" class="card-img-top gallery-photo" alt="Security challenge">
+                <figcaption class="card-body text-center">Security challenge</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo6.jpg" class="card-img-top gallery-photo" alt="Coffee break">
+                <figcaption class="card-body text-center">Coffee break</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo7.jpg" class="card-img-top gallery-photo" alt="Awards ceremony">
+                <figcaption class="card-body text-center">Awards ceremony</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="card h-100 card-hover mb-0">
+                <img src="images/gallery/photo8.jpg" class="card-img-top gallery-photo" alt="The organizing team">
+                <figcaption class="card-body text-center">The organizing team</figcaption>
+            </figure>
+        </div>
     </div>
 </section>
 
