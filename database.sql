@@ -87,7 +87,7 @@ INSERT INTO organisateurs (nom, prenom, email, mot_de_passe, fonction, etablisse
 ('DRIS', 'Ouail Mohamed Djihad', 'ouail@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'General Chair', 'University of Constantine 2'),
 ('RAHAL', 'Khalil', 'khalil@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Communication Chair', 'University of Constantine 2'),
 ('HARKAT', 'Abdessamed', 'abdessamed@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Registration Chair', 'University of Constantine 2'),
-('KANNAS', 'Yacine', 'yacine@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Program Chair', 'University of Constantine 2');
+('KANNAS', 'Waieil Yassine', 'yacine@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Program Chair', 'University of Constantine 2');
 
 INSERT INTO conference_info VALUES (
     1,

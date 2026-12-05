@@ -1,6 +1,6 @@
 # Conference Website - Web Development mini-project
 
-Team: Ouail Mohamed Djihad DRIS (team leader), Khalil RAHAL, Abdessamed HARKAT, Yacine KANNAS
+Team: Ouail Mohamed Djihad DRIS (team leader), Khalil RAHAL, Abdessamed HARKAT, Waieil Yassine KANNAS
 
 Team repository on GitHub: https://github.com/omddris-conference/conference (private)
 
@@ -32,10 +32,10 @@ Each member changes only their own files. On GitHub, an automatic check (`check-
 | `faq.php`, `js/faq.js` | FAQ | Abdessamed |
 | `gallery.php`, `images/gallery/` | Photo gallery | Abdessamed |
 | `contact.php`, `js/contact.js` | Contact form | Abdessamed |
-| `header.php`, `footer.php` | Menu and footer of the public pages | Yacine |
-| `admin/header.php`, `admin/footer.php` | Menu of the organizer space | Yacine |
-| `css/style.css`, `images/avatar.png` | Design of every page (computer and phone) | Yacine |
-| `js/register.js` | Registration form checks in jQuery | Yacine |
+| `header.php`, `footer.php` | Menu and footer of the public pages | Waieil Yassine |
+| `admin/header.php`, `admin/footer.php` | Menu of the organizer space | Waieil Yassine |
+| `css/style.css`, `images/avatar.png` | Design of every page (computer and phone) | Waieil Yassine |
+| `js/register.js` | Registration form checks in jQuery | Waieil Yassine |
 
 Need a change in a file that is not yours (for example a style in `css/style.css`)? Ask its owner in the group chat.
 
@@ -166,7 +166,7 @@ Log in at http://localhost/conference/admin with your account:
 |---|---|---|---|
 | Khalil RAHAL | Communication Chair | `khalil@conference.dz` | `Admin@2026` |
 | Abdessamed HARKAT | Registration Chair | `abdessamed@conference.dz` | `Admin@2026` |
-| Yacine KANNAS | Program Chair | `yacine@conference.dz` | `Admin@2026` |
+| Waieil Yassine KANNAS | Program Chair | `yacine@conference.dz` | `Admin@2026` |
 
 Passwords are stored hashed with `password_hash()` and checked with `password_verify()` in `admin/login.php`.
 
