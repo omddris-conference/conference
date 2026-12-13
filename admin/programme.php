@@ -6,6 +6,8 @@ include 'check.php';
 
 $errors = [];
 
+$speakerNames = $pdo->query('SELECT nom FROM intervenants ORDER BY nom')->fetchAll(PDO::FETCH_COLUMN);
+
 if (isset($_POST['delete'])) {
     $stmt = $pdo->prepare('DELETE FROM programme WHERE id = ?');
     $stmt->execute([$_POST['delete']]);
@@ -26,6 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
     if ($heure_fin <= $heure_debut) {
         $errors[] = 'The end time must be after the start time.';
+    }
+    if ($intervenant != '' && !in_array($intervenant, $speakerNames)) {
+        $errors[] = 'Please choose a speaker from the list.';
     }
 
     if (count($errors) == 0) {
@@ -117,7 +122,16 @@ include 'header.php';
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Speaker</label>
-                        <input type="text" name="intervenant" class="form-control" value="<?php echo htmlspecialchars($edit['intervenant'] ?? ''); ?>">
+                        <?php $currentSpeaker = $edit['intervenant'] ?? ''; ?>
+                        <select name="intervenant" class="form-select">
+                            <option value="">No speaker</option>
+                            <?php foreach ($speakerNames as $name) { ?>
+                                <option value="<?php echo htmlspecialchars($name); ?>" <?php if ($name == $currentSpeaker) { echo 'selected'; } ?>><?php echo htmlspecialchars($name); ?></option>
+                            <?php } ?>
+                            <?php if ($currentSpeaker != '' && !in_array($currentSpeaker, $speakerNames)) { ?>
+                                <option value="<?php echo htmlspecialchars($currentSpeaker); ?>" selected><?php echo htmlspecialchars($currentSpeaker); ?> (not in speakers list)</option>
+                            <?php } ?>
+                        </select>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Room *</label>
