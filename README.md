@@ -2,8 +2,6 @@
 
 Team: Ouail Mohamed Djihad DRIS (team leader), Khalil RAHAL, Abdessamed HARKAT, Waieil Yassine KANNAS
 
-Team repository on GitHub: https://github.com/omddris-conference/conference
-
 ---
 
 ## 1. Who owns which files
