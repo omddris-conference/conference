@@ -2,9 +2,7 @@
 
 Team: Ouail Mohamed Djihad DRIS (team leader), Khalil RAHAL, Abdessamed HARKAT, Waieil Yassine KANNAS
 
-Team repository on GitHub: https://github.com/omddris-conference/conference (private)
-
-Teacher review: Sunday 6 December 2026
+Team repository on GitHub: https://github.com/omddris-conference/conference
 
 ---
 
@@ -70,7 +68,7 @@ git config --global user.name "Your Name"
 git config --global user.email "your-github-email@example.com"
 ```
 
-Every commit is signed with this name, so the team leader and the teacher can see who wrote what.
+Every commit is signed with this name, so everyone can see who wrote what.
 
 ### Step 3 - Join the team on GitHub
 
