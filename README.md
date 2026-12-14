@@ -32,10 +32,10 @@ Each member changes only their own files. On GitHub, an automatic check (`check-
 | `faq.php`, `js/faq.js` | FAQ | Abdessamed |
 | `gallery.php`, `images/gallery/` | Photo gallery | Abdessamed |
 | `contact.php`, `js/contact.js` | Contact form | Abdessamed |
-| `header.php`, `footer.php` | Menu and footer of the public pages | Waieil Yassine |
-| `admin/header.php`, `admin/footer.php` | Menu of the organizer space | Waieil Yassine |
-| `css/style.css`, `images/avatar.png` | Design of every page (computer and phone) | Waieil Yassine |
-| `js/register.js` | Registration form checks in jQuery | Waieil Yassine |
+| `header.php`, `footer.php` | Menu and footer of the public pages | Waieil |
+| `admin/header.php`, `admin/footer.php` | Menu of the organizer space | Waieil |
+| `css/style.css`, `images/avatar.png` | Design of every page (computer and phone) | Waieil |
+| `js/register.js` | Registration form checks in jQuery | Waieil |
 
 Need a change in a file that is not yours (for example a style in `css/style.css`)? Ask its owner in the group chat.
 
