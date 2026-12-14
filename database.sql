@@ -83,11 +83,11 @@ CREATE TABLE messages_contact (
     date_envoi DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO organisateurs (nom, prenom, email, mot_de_passe, fonction, etablissement) VALUES
-('DRIS', 'Ouail Mohamed Djihad', 'ouail@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'General Chair', 'University of Constantine 2'),
-('RAHAL', 'Khalil', 'khalil@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Communication Chair', 'University of Constantine 2'),
-('HARKAT', 'Abdessamed', 'abdessamed@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Registration Chair', 'University of Constantine 2'),
-('KANNAS', 'Waieil Yassine', 'yacine@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Program Chair', 'University of Constantine 2');
+INSERT INTO organisateurs (id, nom, prenom, email, mot_de_passe, fonction, etablissement, photo) VALUES
+(1, 'DRIS', 'Ouail Mohamed Djihad', 'ouail@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'General Chair', 'University of Constantine 2', NULL),
+(2, 'RAHAL', 'Khalil', 'khalil@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Communication Chair', 'University of Constantine 2', NULL),
+(3, 'HARKAT', 'Abdessamed', 'abdessamed@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Registration Chair', 'University of Constantine 2', NULL),
+(4, 'KANNAS', 'Yacine', 'yacine@conference.dz', '$2y$10$fjB53X8yhVo6X22JS1PmJetpzCO36Q/LSBjcEwJxHX6PSUKUIVd6G', 'Program Chair', 'University of Constantine 2', NULL);
 
 INSERT INTO conference_info VALUES (
     1,
@@ -100,11 +100,11 @@ INSERT INTO conference_info VALUES (
     'Network security, Cryptography, Artificial intelligence and security, Digital forensics',
     '2027-04-20 08:30:00',
     '2027-04-22 17:00:00',
-    'University of Constantine 2 - Abdelhamid Mehri',
+    'University of Constantine 2 - Abdelhamid MEHRI',
     'Nouvelle Ville Ali Mendjeli, Constantine, Algeria',
     '36.2476',
     '6.5697',
-    100,
+    4,
     'contact@conference.dz',
     '+213 31 00 00 00',
     'https://facebook.com',
@@ -112,22 +112,27 @@ INSERT INTO conference_info VALUES (
     'https://instagram.com'
 );
 
-INSERT INTO intervenants (nom, biographie, sujet) VALUES
-('Samira BENALI', 'Professor of computer science, works on cryptography.', 'Post-quantum cryptography'),
-('Lucas MARTIN', 'Head of a security operations center.', 'Detecting attacks in real time'),
-('Karim HADDAD', 'AI research engineer.', 'Security of machine learning models'),
-('Amina BOUZID', 'Digital forensics expert.', 'Digital forensics');
+INSERT INTO intervenants (id, nom, photo, biographie, sujet) VALUES
+(1, 'Dr. Ryma GUEFROUCHI', '', 'Professor of computer science, works on cryptography.', 'Post-quantum cryptography'),
+(2, 'Dr. Mohamed SANDELI', '', 'Head of a security operations center.', 'Detecting attacks in real time'),
+(3, 'Dr. Soumia MENASRIA', '', 'AI research engineer.', 'Security of machine learning models'),
+(4, 'Dr. Wissam BOUARROUDJ', '', 'Digital forensics expert.', 'Digital forensics');
 
-INSERT INTO programme (titre, intervenant, salle, jour, heure_debut, heure_fin) VALUES
-('Opening ceremony', '', 'Main Amphitheatre', '2027-04-20', '08:30:00', '09:30:00'),
-('Post-quantum cryptography', 'Samira BENALI', 'Main Amphitheatre', '2027-04-20', '09:30:00', '10:30:00'),
-('Detecting attacks in real time', 'Lucas MARTIN', 'Room A', '2027-04-20', '11:00:00', '12:00:00'),
-('Security of machine learning models', 'Karim HADDAD', 'Main Amphitheatre', '2027-04-21', '09:00:00', '10:00:00'),
-('Workshop: network analysis', 'Lucas MARTIN', 'Lab 1', '2027-04-21', '14:00:00', '16:00:00'),
-('Digital forensics', 'Amina BOUZID', 'Main Amphitheatre', '2027-04-22', '09:00:00', '10:00:00'),
-('Closing ceremony', '', 'Main Amphitheatre', '2027-04-22', '15:00:00', '16:00:00');
+INSERT INTO programme (id, titre, intervenant, salle, jour, heure_debut, heure_fin) VALUES
+(1, 'Opening ceremony', 'Dr. Wissam BOUARROUDJ', 'Amphi 4', '2027-04-20', '08:30:00', '09:30:00'),
+(2, 'Post-quantum cryptography', 'Dr. Wissam BOUARROUDJ', 'Amphi 4', '2027-04-20', '09:30:00', '10:30:00'),
+(3, 'Detecting attacks in real time', 'Dr. Ryma GUEFROUCHI', 'IT Room', '2027-04-20', '11:00:00', '12:00:00'),
+(4, 'Security of machine learning models', 'Dr. Ryma GUEFROUCHI', 'Amphi 4', '2027-04-21', '09:00:00', '10:00:00'),
+(5, 'Workshop: network analysis', 'Dr. Mohamed SANDELI', 'IR Room', '2027-04-21', '14:00:00', '16:00:00'),
+(6, 'Digital forensics', 'Dr. Soumia MENASRIA', 'Amphi 4', '2027-04-22', '09:00:00', '10:00:00'),
+(7, 'Closing ceremony', 'Dr. Wissam BOUARROUDJ', 'Amphi 4', '2027-04-22', '15:00:00', '16:00:00');
 
-INSERT INTO inscriptions (nom, prenom, email, telephone, organisation, categorie, sessions, statut) VALUES
-('BENAMAR', 'Sara', 'sara@example.com', '0550123456', 'University of Constantine 2', 'Student', 'Post-quantum cryptography, Digital forensics', 'Confirmed'),
-('ZIANI', 'Mehdi', 'mehdi@example.com', '0661234567', 'Djezzy', 'Professional', 'Detecting attacks in real time', 'Pending'),
-('LAKEHAL', 'Nadia', 'nadia@example.com', '0770345678', 'University of Constantine 1', 'Academic', 'Security of machine learning models', 'Refused');
+INSERT INTO inscriptions (id, nom, prenom, email, telephone, organisation, categorie, sessions, attestation, statut, date_inscription) VALUES
+(1, 'BENAMAR', 'Sara', 'sara@example.com', '0550123456', 'University of Constantine 2', 'Student', 'Post-quantum cryptography, Digital forensics', NULL, 'Refused', '2026-12-04 20:13:11'),
+(2, 'ZIANI', 'Mehdi', 'mehdi@example.com', '0661234567', 'Djezzy', 'Professional', 'Detecting attacks in real time', NULL, 'Confirmed', '2026-12-04 20:13:11'),
+(3, 'LAKEHAL', 'Nadia', 'nadia@example.com', '0770345678', 'University of Constantine 1', 'Academic', 'Security of machine learning models', NULL, 'Confirmed', '2026-12-04 20:13:11'),
+(6, 'Ahmed', 'Ahmed', 'ahmed@gmail.com', '0600000000', 'Univeristy', 'Student', 'Opening ceremony, Post-quantum cryptography, Detecting attacks in real time, Workshop: network analysis, Digital forensics', 'uploads/attestations/1797168975_7370.pdf', 'Pending', '2026-12-13 14:36:15'),
+(7, 'rahal', 'khalil', 'khalilkk@gmail.com', '0000000000', 'NTIC', 'Student', 'Opening ceremony, Detecting attacks in real time, Digital forensics', 'uploads/attestations/1797169723_1865.jpg', 'Confirmed', '2026-12-13 14:48:44');
+
+INSERT INTO messages_contact (id, nom, email, objet, message, date_envoi) VALUES
+(2, 'hjg,jhg', 'jj@jff.rk', 'hhjh', 'gjjhgj,b,jhjhjh', '2026-12-13 14:47:20');
